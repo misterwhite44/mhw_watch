@@ -137,7 +137,7 @@ def site_details(status: dashboard.SiteStatus, out: str, data_dir: str) -> None:
     daily = dashboard.read_daily(Path(out), s.key)
     years = sorted(daily.index.year.unique(), reverse=True)
     period = st.selectbox("Période", ["12 mois", "5 ans", "Tout"] + [str(y) for y in years])
-    st.altair_chart(sst_chart(dashboard.history_window(daily, period)), use_container_width=True)
+    st.altair_chart(sst_chart(dashboard.history_window(daily, period)), width="stretch")
 
     yearly = dashboard.read_yearly(Path(out), s.key)
     if not yearly.empty:
@@ -157,7 +157,7 @@ def site_details(status: dashboard.SiteStatus, out: str, data_dir: str) -> None:
         )
         for col in ("Début", "Fin", "Pic"):
             table[col] = table[col].dt.strftime("%d/%m/%Y")
-        st.dataframe(table, hide_index=True, use_container_width=True)
+        st.dataframe(table, hide_index=True, width="stretch")
 
     if st.button("Mettre à jour les données de ce site"):
         run_analysis(s.key, out, data_dir)
